@@ -1,4 +1,4 @@
-### Integration of the TranformWithUncertainty (TWU) in base types.
+### Migration of the TranformWithUncertainty (TWU) from slam envire to base types.
 
 1. Move envire TWU to a more compact representation based on 6d axis+vector instead of matrix transform.
 2. Add frame names. Probably with the same name source/target but with a proper meaning to allow kinematics chains/tree (useful for envire and manipulators)
