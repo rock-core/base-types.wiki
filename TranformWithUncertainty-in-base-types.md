@@ -10,6 +10,7 @@ _jakob: Note that base::Transform is a typedef for Eigen::Isometry3 (so a matrix
 
 3. Having TWU we coud get rid of base/Pose and then TWU can be use by RBS to get the position and orientation. Methods setPose() and getPose() of RBS. It will make things easier in the future.
 4. Adapt the transformer to work with TWU and since point 3 is already in RBS it will be simpler since RBS getPose() could return a TWU and therefore being the method interface between RBS and transformer (using TWU as data-type).
+_jakob: I think adapting the transformer is the least of the problems._
 5. Update documentation in rock-robotics.org
 
 Each point can be a new pull request.
