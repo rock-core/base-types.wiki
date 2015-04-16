@@ -47,4 +47,4 @@ typedef base::Pose base::TransformWithUncertainty
 
 10. Twist and Wrench will propagate uncertainties as in: http://www.fas.harvard.edu/~scphys/nsta/error_propagation.pdf
 
-Those are the first changes. We could stop here but future change might be transformer and frame names (sourceFrame and targetFrame) and whether to keep the source-target convention. Source-target is nice to transform sensory information but a pain for envire representation and/or kinematics chains.
+Those are the first changes. We could stop here, and it is a good point to stop, but future changes might be transformer and frame names (sourceFrame and targetFrame) and whether to keep the source-target convention. Source-target is nice to transform sensory information but a pain for envire representation and/or kinematics chains.
