@@ -33,7 +33,6 @@ _javi:  In case the component has a full state vector information to port out (i
 3. RBS is affected and "its Hall of Fame" is going to change. Create a RBSDeprecated class to keep backward compatibility in base/samples. Is it the right manner?
 
 4. Change base::Pose, keep base::Pose2d. base::Pose will be:
-
 typedef base::Pose base::TransformWithUncertainty
 
 5. Make the old base::Pose as deprecated using deprecate macro from Deprecated.hpp.
