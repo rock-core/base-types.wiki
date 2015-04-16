@@ -28,16 +28,14 @@ _javi:  In case the component has a full state vector information to port out (i
 
 1. Keep Affine3d transformation. Isometry is more restrictive and changing in the future will not be that hard. Affine3d = isometry + scaling and/or shearing. It might be useful in the future to have Affine3d, but it is true that for RBS is not.
 
-2. Compact vs Normal storage. We keep it Normal. Since we will go for Affine3d we keep 4x4 matrix. It can be changed in the future without much pain since it is internal to the class (just logger pain).
+2. Compact vs Normal storage. Since we go for Affine3d we keep 4x4 matrix (Normal). It can be changed in the future without much pain since it is internal to the class (just logger pain).
 
-3. RBS is affected and "its Hall of Fame" is going to change. Create a RBSDeprecated class to keep backward compatibility in base/samples. Is it the right manner?
+3. Change base::Pose, keep base::Pose2d. base::Pose will be:
+> typedef base::Pose base::TransformWithUncertainty
 
-4. Change base::Pose, keep base::Pose2d. base::Pose will be:
-> 
-typedef base::Pose base::TransformWithUncertainty
+4. Make the old base::Pose as deprecated using macro from Deprecated.hpp.
 
-
-5. Make the old base::Pose as deprecated using macro from Deprecated.hpp.
+5. RBS is affected and "its Hall of Fame" is going to change. Create a RBSDeprecated class to keep backward compatibility in base/samples. Is it the right manner?
 
 6. RBS getPose and setPose methods will return the new base::Pose
 
