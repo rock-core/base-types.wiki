@@ -22,3 +22,29 @@ Each point can be a new pull request.
 _javi: to me the migration is the following. In case the existing component fill a whole RBS, then it should keep using RBS. In case the existing component is using RBS but only using the pose, then it should migrate to TWU. Regarding integration with the transformer, the bullet 4 written above should apply._ _sylvain: by doing so, you are envisioning a system where half the components (the RBS producers) won't be able to feed data to the other half (the TWU consumers)_
  - what do we tell users ? Which type should they use in which condition (noting that one cannot connect a RBS port with a TWU port)
 _javi:  In case the component has a full state vector information to port out (i.e: velocity and angular velocity) then use a RBS. Otherwise, port out information using TWU._ _sylvain: you don't address the main issue. A RBS producer cannot feed data to a TWU consumer !_
+
+
+### List of Imminent Actions.
+
+1. Keep Affine3d transformation. Isometry is more restrictive and changing in the future will not be that hard. Affine3d = isometry + scaling and/or shearing. It might be useful in the future to have Affine3d, but it is true that for RBS is not.
+
+2. Compact vs Normal storage. We keep it Normal. Since we will go for Affine3d we keep 4x4 matrix. It can be changed in the future without much pain since it is internal to the class (just logger pain).
+
+3. RBS is affected and "its Hall of Fame" is going to change. Create a RBSDeprecated class to keep backward compatibility in base/samples. Is it the right manner?
+
+4. Change base::Pose, keep base::Pose2d. base::Pose will be:
+typedef base::Pose base::TransformWithUncertainty
+
+5. Make the old base::Pose as deprecated using deprecate macro from Deprecated.hpp.
+
+6. RBS getPose and setPose methods will return the new base::Pose
+
+7. RBS: Having a new manner for Pose by using TWU seems to be the right time to do the same for velocities (base::Twist) and accelerations(base::Wrench) instead of the current and separated definition. RBS will provide get/set methods to access 3d vectors (i.e.: linear velocities or angular velocities).
+
+8. base::Twist and base::Wrench will also have uncertainties
+
+9. RBAcceleration will be affected by base::Wrench
+
+10. Twist and Wrench will propagate uncertainties as in: http://www.fas.harvard.edu/~scphys/nsta/error_propagation.pdf
+
+Those are the first changes. We could stop here but future change might be transformer and frame names (sourceFrame and targetFrame) and whether to keep the source-target convention. Source-target is nice to transform sensory information but a pain for envire representation and/or kinematics chains.
