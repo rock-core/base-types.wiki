@@ -40,8 +40,7 @@ _javi:  In case the component has a full state vector information to port out (i
 6. RBS getPose and setPose methods will return the new base::Pose
 
 7. RBS: Having a new manner for Pose by using TWU seems to be the right time to do the same for velocities (base::Twist) and accelerations(base::Wrench) instead of the current and separated definition. RBS will provide get/set methods to access 3d vectors (i.e.: linear velocities or angular velocities).
-
-7a. base::Wrench is meant to be used for force and torques in Cartesian space (see here: http://en.wikipedia.org/wiki/Screw_theory). Acceleration should be another type.
+- base::Wrench is meant to be used for force and torques in Cartesian space (see here: http://en.wikipedia.org/wiki/Screw_theory). Acceleration should be another type.
 
 8. base::Twist and base::Wrench will also have uncertainties
 
