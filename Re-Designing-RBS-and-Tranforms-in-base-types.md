@@ -49,3 +49,7 @@ _javi:  In case the component has a full state vector information to port out (i
 10. Twist and Wrench will propagate uncertainties as in: http://www.fas.harvard.edu/~scphys/nsta/error_propagation.pdf
 
 Those are the first changes. We could stop here, and it is a good point to stop. Future changes might be transformer and frame names (sourceFrame and targetFrame) and whether to keep the source-target convention. Source-target is nice to transform sensory information but a pain for envire representation and/or kinematics chains.
+
+1. One solution would be reference_frame and target_frame or parent_frame and child_frame. The transformation always goes from reference_to_target or from parent_to_child
+
+2. How said ROS is using source_to_target convention?  http://wiki.ros.org/navigation/Tutorials/RobotSetup/TF
