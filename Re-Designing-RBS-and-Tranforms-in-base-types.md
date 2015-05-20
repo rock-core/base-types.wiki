@@ -25,7 +25,7 @@ _javi: to me the migration is the following. In case the existing component fill
 _javi:  In case the component has a full state vector information to port out (i.e: velocity and angular velocity) then use a RBS. Otherwise, port out information using TWU._ _sylvain: you don't address the main issue. A RBS producer cannot feed data to a TWU consumer !_
 
 
-### List of Imminent Actions.
+### List of Actions.
 
 1. Keep Affine3d transformation. Isometry is more restrictive and changing in the future will not be that hard. Affine3d = isometry + scaling and/or shearing. It might be useful in the future to have Affine3d, but it is true that for RBS is not. Also, base::Transform3d is currently Eigen::Affine3d
 
