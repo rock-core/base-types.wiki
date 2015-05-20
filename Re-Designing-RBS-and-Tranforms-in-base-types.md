@@ -1,7 +1,7 @@
 ### Migration of the TranformWithUncertainty (TWU) from slam envire to base types.
 
 1. Move envire TWU to a more compact representation based on 6d axis+vector instead of matrix transform.
-1a. create both base::Transform, base::TransformWithUncertainty and the corresponding samples types (especially if we want to get rid of Pose).
+1a. create both base::Transform, base::TransformWithCovariance and the corresponding samples types (especially if we want to get rid of Pose).
 ~~_jakob: Note that base::Transform is a typedef for Eigen::Isometry3 (so a matrix), having Transform and TWU different seems not so good_~~ _javi: actually base::Trasform is an Affine3d_
 
 2. Add frame names. Probably with the same name source/target but with a proper meaning to allow kinematics chains/tree (useful for envire and manipulators)
@@ -32,22 +32,20 @@ _javi:  In case the component has a full state vector information to port out (i
 2. Compact vs Normal storage. Since we go for Affine3d we keep 4x4 matrix (Normal). It can be changed in the future without much pain since it is internal to the class (just logger pain).
 
 3. Change base::Pose, keep base::Pose2d. base::Pose will be:
-> typedef base::Pose base::TransformWithUncertainty
+> typedef base::Pose base::TransformWithCovariance
 
 4. Make the old base::Pose as deprecated using macro from Deprecated.hpp.
 
-5. RBS is affected and "its Hall of Fame" is going to change. Create a RBSDeprecated class to keep backward compatibility in base/samples. Is it the right manner?
+5. RBS getPose and setPose methods will return the new base::Pose
 
-6. RBS getPose and setPose methods will return the new base::Pose
-
-7. RBS: Having a new manner for Pose by using TWU seems to be the right time to do the same for velocities (base::Twist) and accelerations(base::Wrench) instead of the current and separated definition. RBS will provide get/set methods to access 3d vectors (i.e.: linear velocities or angular velocities).
+6. RBS: Having a new manner for Pose by using TWU seems to be the right time to do the same for velocities (base::Twist) and accelerations(base::Wrench) instead of the current and separated definition. RBS will provide get/set methods to access 3d vectors (i.e.: linear velocities or angular velocities).
   - base::Wrench is meant to be used for force and torques in Cartesian space (see here: http://en.wikipedia.org/wiki/Screw_theory). Acceleration should be another type.
 
-8. base::Twist and base::Wrench will also have uncertainties
+7. base::TwistWithCovariance and base::TwistWitCovariance will also have uncertainties
 
-9. RBAcceleration will be affected by base::Wrench
+8. RBAcceleration will be affected by base::Wrench
 
-10. Twist and Wrench will propagate uncertainties as in: http://www.fas.harvard.edu/~scphys/nsta/error_propagation.pdf
+9. Twist and Wrench will propagate uncertainties as in: http://www.fas.harvard.edu/~scphys/nsta/error_propagation.pdf
 
 Those are the first changes. We could stop here, and it is a good point to stop. Future changes might be transformer and frame names (sourceFrame and targetFrame) and whether to keep the source-target convention. Source-target is nice to transform sensory information but a pain for envire representation and/or kinematics chains.
 
