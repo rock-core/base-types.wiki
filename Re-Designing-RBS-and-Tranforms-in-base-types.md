@@ -2,7 +2,7 @@
 
 1. Move envire TWU to a more compact representation based on 6d axis+vector instead of matrix transform.
 1a. create both base::Transform, base::TransformWithUncertainty and the corresponding samples types (especially if we want to get rid of Pose).
-_jakob: Note that base::Transform is a typedef for Eigen::Isometry3 (so a matrix), having Transform and TWU different seems not so good_ _javi: actually base::Trasform is an Affine3d_
+~~_jakob: Note that base::Transform is a typedef for Eigen::Isometry3 (so a matrix), having Transform and TWU different seems not so good_~~ _javi: actually base::Trasform is an Affine3d_
 
 2. Add frame names. Probably with the same name source/target but with a proper meaning to allow kinematics chains/tree (useful for envire and manipulators)
    - For that, we can consider the choice of building a vector-based type instead of single types, especially if the goal is to represent kinematic trees. I.e. having a type modelled after base::samples::Joints, that contains a vector of sources, targets and transforms instead of placing the source/target in the transform itself.
