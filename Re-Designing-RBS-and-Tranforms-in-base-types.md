@@ -51,4 +51,4 @@ Those are the first changes. We could stop here, and it is a good point to stop.
 
 1. One solution would be reference_frame and target_frame or parent_frame and child_frame. The transformation always goes from reference_to_target or from parent_to_child
 
-2. How said ROS is using source_to_target convention?  http://wiki.ros.org/navigation/Tutorials/RobotSetup/TF
+2. Who said ROS is using source_to_target convention?  http://wiki.ros.org/navigation/Tutorials/RobotSetup/TF
